@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jadwal latihan bodyweight 5 hari untuk ectomorph 16 tahun, 51 kg: fokus massa otot, dada, dan bahu. Sesi di bawah 30 menit.">
+<title>Blueprint Massa Otot — Ectomorph, 5 Hari, &lt;30 Menit</title>
+<style>
+  :root {
+    --paper: #f7f5ef;
+    --card: #ffffff;
+    --ink: #191a17;
+    --soft: #4d5049;
+    --muted: #6d7168;
+    --line: #e2ddd1;
+    --accent: #963a1c;
+    --accent-dark: #792d13;
+    --accent-soft: #f2e3d9;
+    --sage: #365842;
+    --sage-soft: #e8eee7;
+    --dark: #1b1d1a;
+    --r: 14px;
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+    --sp-7: 48px;
+    --sp-8: 64px;
+    --t-fast: 160ms;
+    --t-mid: 240ms;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding-bottom: 108px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.65 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--card); color: var(--ink); padding: 10px 16px; border-radius: 8px;
+  }
+  .skip:focus { top: 12px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -.025em; }
+
+  /* HERO */
+  .hero { background: var(--dark); color: #f7f5ef; padding: 72px 0 60px; }
+  .hero .eyebrow { color: #e9a579; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(2.7rem, 7vw, 5.1rem); line-height: 1.02; letter-spacing: -.04em;
+    max-width: 16ch; margin-top: 18px;
+  }
+  .hero h1 em { font-style: italic; color: #e9a579; }
+  .lede { max-width: 58ch; margin-top: 22px; color: #d3d5cd; font-size: 16px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .profile {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+    margin-top: 48px; border-top: 1px solid #3b3e38; padding-top: 22px;
+  }
+  .profile > div { padding-right: 12px; border-right: 1px solid #3b3e38; }
+  .profile > div:last-child { border-right: 0; }
+  .profile dt { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #9b9e95; }
+  .profile dd { margin-top: 6px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 20px; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: #fff; border: 1px solid var(--accent);
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    transition: transform var(--t-fast) ease, background var(--t-fast) ease, border-color var(--t-fast) ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn:active { transform: translateY(0); }
+  .btn.ghost { background: transparent; color: #f7f5ef; border-color: #55584f; }
+  .btn.ghost:hover { background: #2a2d27; border-color: #777a70; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* SECTIONS */
+  section { padding-block: 72px; }
+  .section-head {
+    display: flex; align-items: end; justify-content: space-between; gap: 24px;
+    margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12; margin-top: 10px; }
+  .section-head .meta { color: var(--muted); font-size: 13px; }
+
+  .notice {
+    margin-top: -28px; position: relative; z-index: 2;
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--accent-soft); border: 1px solid #e6cdbf; border-radius: var(--r);
+    padding: 20px 24px;
+  }
+  .notice .mark {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; display: grid; place-items: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .notice strong { display: block; margin-bottom: 3px; }
+  .notice p { color: var(--soft); font-size: 14px; }
+
+  #prinsip { padding-bottom: 56px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 24px;
+  }
+  .card .num {
+    font-family: var(--font-display); font-size: 28px; color: var(--accent); line-height: 1;
+  }
+  .card h3 { font-size: 16px; margin: 14px 0 8px; }
+  .card p { color: var(--soft); font-size: 14px; }
+
+  /* WEEK SELECTOR */
+  #jadwal { padding-top: 24px; }
+  .progress-wrap { display: flex; align-items: center; gap: 14px; min-width: 220px; }
+  .progress-track {
+    flex: 1; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent); border-radius: inherit;
+    transform: scaleX(var(--p, 0)); transform-origin: left;
+    transition: transform var(--t-mid) ease;
+  }
+  .progress-text { font-size: 12px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid var(--line); color: var(--soft);
+    font-size: 13px; font-weight: 700;
+    transition: background var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .week-panel {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: var(--r); padding: 20px 24px; margin-bottom: 24px;
+  }
+  .week-panel[hidden] { display: none; }
+  .week-panel h3 { font-size: 17px; }
+  .week-panel p { color: var(--soft); font-size: 14px; margin-top: 6px; }
+  .week-panel ul { margin: 12px 0 0; padding-left: 18px; color: var(--soft); font-size: 14px; }
+  .week-panel li + li { margin-top: 5px; }
+
+  /* DAYS */
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .day {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 22px; display: flex; flex-direction: column;
+    transition: transform var(--t-fast) ease, border-color var(--t-fast) ease;
+  }
+  .day:hover { transform: translateY(-2px); border-color: #cfc7b8; }
+  .day-head { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .day-kicker { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .day h3 { font-family: var(--font-display); font-size: 1.45rem; letter-spacing: -.02em; margin-top: 6px; }
+  .day-focus { color: var(--soft); font-size: 13px; margin-top: 3px; }
+  .day-meta {
+    display: inline-block; margin-top: 12px; font-size: 11px; color: var(--muted);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  }
+  .block-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--muted); margin-top: 16px;
+  }
+  .warmup { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .ex-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .ex-list li {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+  }
+  .ex-list li:last-child { border-bottom: 0; }
+  .ex-name { font-size: 13.5px; font-weight: 600; }
+  .ex-dose {
+    font-size: 12px; color: var(--soft); text-align: right;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .tip {
+    margin-top: 12px; padding: 10px 12px; background: var(--paper); border-radius: 8px;
+    font-size: 12.5px; color: var(--soft);
+  }
+  .tip strong { color: var(--ink); }
+  .day-foot { margin-top: auto; padding-top: 16px; }
+  .done-btn {
+    width: 100%; min-height: 42px; cursor: pointer; border-radius: 10px;
+    background: transparent; border: 1px solid var(--line); color: var(--soft);
+    font-size: 12.5px; font-weight: 700;
+    transition: background var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+  }
+  .done-btn:hover { border-color: var(--sage); color: var(--sage); }
+  .done-btn[aria-pressed="true"] { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+  .day.rest { background: var(--sage-soft); border-color: #d3e0d3; }
+  .day.rest .day-kicker { color: var(--sage); }
+  .day.rest .day-meta { background: #f5f9f4; border-color: #d3e0d3; }
+  .day.rest:hover { transform: none; }
+  .muted-note { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+
+  /* NUTRITION */
+  #nutrisi { background: #f1eee6; }
+  .nutri-card .num { color: var(--sage); }
+  .nutri-card h3 { margin-top: 14px; }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 20px; margin-bottom: 10px;
+  }
+  summary {
+    list-style: none; cursor: pointer; min-height: 56px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; font-weight: 700; font-size: 14px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--soft); font-size: 14px; padding-bottom: 18px; }
+
+  footer { padding: 32px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+
+  /* TIMER */
+  .timer {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+    width: min(560px, calc(100% - 24px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(27, 29, 26, .96); color: #f7f5ef; padding: 10px 12px 10px 18px;
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+  .timer-left { display: flex; align-items: baseline; gap: 10px; }
+  .timer-label { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #a8aa9f; }
+  .timer-time { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .timer-controls { display: flex; align-items: center; gap: 6px; }
+  .preset {
+    min-width: 38px; min-height: 36px; border-radius: 9px; cursor: pointer;
+    background: transparent; border: 1px solid #4a4d45; color: #d3d5cd;
+    font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .preset:hover { border-color: #e9a579; color: #e9a579; }
+  .preset[aria-pressed="true"] { background: #e9a579; border-color: #e9a579; color: var(--dark); }
+  .timer-btn {
+    min-height: 36px; padding: 0 14px; border-radius: 9px; cursor: pointer;
+    background: #e9a579; border: 1px solid #e9a579; color: var(--dark);
+    font-size: 12px; font-weight: 800;
+  }
+  .timer-btn:hover { background: #f3b98f; }
+  .timer-btn.reset { background: transparent; color: #d3d5cd; border-color: #4a4d45; padding: 0 11px; }
+  .timer-btn.reset:hover { border-color: #e9a579; color: #e9a579; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 420ms ease, transform 420ms ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .profile { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
+    .profile > div:nth-child(3) { border-right: 0; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .days { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    body { padding-bottom: 132px; }
+    .wrap { width: calc(100% - 32px); }
+    .hero { padding: 52px 0 48px; }
+    .hero h1 { max-width: none; }
+    section { padding-block: 56px; }
+    #jadwal { padding-top: 16px; }
+    .notice { margin-top: -20px; padding: 16px; }
+    .days, .grid-4 { grid-template-columns: 1fr; }
+    .profile { grid-template-columns: repeat(2, 1fr); }
+    .profile > div:nth-child(3) { border-right: 1px solid #3b3e38; }
+    .profile > div:nth-child(2n) { border-right: 0; }
+    .ex-dose { white-space: normal; }
+    .timer { flex-wrap: wrap; padding: 10px 12px; bottom: 10px; }
+    .timer-left { width: 100%; justify-content: space-between; }
+    .timer-controls { width: 100%; justify-content: space-between; }
+    .timer-btn { flex: 1; }
+  }
+  @media (max-width: 380px) {
+    .ex-list li { grid-template-columns: 1fr; }
+    .ex-dose { text-align: left; }
+    .preset { min-width: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .wrap { width: 100%; }
+    .hero { background: #fff; color: #000; padding: 0 0 18px; }
+    .hero .eyebrow, .hero h1 em { color: #000; }
+    .lede, .profile dt { color: #333; }
+    .profile > div, .profile { border-color: #bbb; }
+    .timer, .hero-actions, .done-btn, .tabs, .skip { display: none !important; }
+    .days { grid-template-columns: repeat(2, 1fr); }
+    .day, .card, .week-panel, .notice { break-inside: avoid; box-shadow: none; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    section { padding-block: 24px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#jadwal">Lewati ke jadwal</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Program latihan · bodyweight · 5 hari per minggu</p>
+    <h1>Bangun massa,<br><em>bukan cuma gerakan.</em></h1>
+    <p class="lede">Jadwal 5 hari dengan sesi di bawah 30 menit, dirancang untuk tubuh kurus yang mau lebih bidang di dada, lebih tebal di bahu, dan otot yang benar-benar bertambah. Progresinya lambat, terukur, dan aman untuk usia 16 tahun.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#jadwal">Lihat jadwal latihan</a>
+      <button class="btn ghost" type="button" id="printBtn">Cetak / simpan PDF</button>
+    </div>
+    <dl class="profile" aria-label="Profil latihan">
+      <div><dt>Usia</dt><dd>16 tahun</dd></div>
+      <div><dt>Tinggi</dt><dd>±167 cm</dd></div>
+      <div><dt>Berat</dt><dd>51 kg</dd></div>
+      <div><dt>Alat</dt><dd>Bodyweight</dd></div>
+      <div><dt>Frekuensi</dt><dd>5 hari</dd></div>
+      <div><dt>Sesi</dt><dd>&lt;30 menit</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="notice" role="note">
+      <span class="mark" aria-hidden="true">!</span>
+      <div>
+        <strong>Catatan penting: kamu masih 16 tahun.</strong>
+        <p>Ini panduan latihan umum, bukan saran medis. Masih dalam masa pertumbuhan: pakai teknik bersih, sisakan 2–3 rep sebelum teknik pecah, jangan pernah coba 1RM atau latihan sampai gagal, dan berhenti saat nyeri tajam. Jika bisa, minta pengawasan orang tua atau pelatih. Hindari suplemen anabolik dan "mass gainer" keras — fokus ke makanan dan tidur.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="prinsip" aria-labelledby="prinsip-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Cara kerja program</p>
+          <h2 id="prinsip-title" class="serif">Empat aturan yang bikin otot benar-benar tumbuh.</h2>
+        </div>
+        <p class="meta">Tanpa alat, beban harus "diciptakan" dari rep, tempo, dan variasi.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>Rep dulu, variasi belakangan</h3>
+          <p>Double progression: target 3 × 8–12. Tambah 1–2 rep per minggu. Begitu semua set tembus 12 rep dengan teknik rapi, baru naik ke variasi lebih sulit.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>Tempo = beban tambah</h3>
+          <p>Turun 3 detik, diam 1 detik, naik 1 detik. Eksentris lambat memperpanjang waktu otot di bawah tegangan tanpa menambah alat.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>RIR 2–3, bukan failure</h3>
+          <p>Sisakan 2–3 rep sebelum gerakan berantakan. Push-up dan pike push-up sangat rawan bahu kalau dipaksa sampai habis.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">04</span>
+          <h3>Minggu 4 = deload</h3>
+          <p>Turunkan jadi 2 set dan 60% rep. Ini bagian dari program, bukan kemunduran. Setelah itu ulangi siklus dengan variasi naik satu level.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="jadwal" aria-labelledby="jadwal-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Jadwal mingguan</p>
+          <h2 id="jadwal-title" class="serif">Lima hari latihan, dua hari pulih.</h2>
+        </div>
+        <div class="progress-wrap" aria-label="Progres sesi minggu ini">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-text" id="progressText">0 / 5 sesi</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Pilih minggu program">
+        <button class="tab" type="button" role="tab" id="tab-1" aria-controls="week-1" aria-selected="true" tabindex="0" data-week="1">Minggu 1 · Fondasi</button>
+        <button class="tab" type="button" role="tab" id="tab-2" aria-controls="week-2" aria-selected="false" tabindex="-1" data-week="2">Minggu 2 · Tambah rep</button>
+        <button class="tab" type="button" role="tab" id="tab-3" aria-controls="week-3" aria-selected="false" tabindex="-1" data-week="3">Minggu 3 · Tambah tantangan</button>
+        <button class="tab" type="button" role="tab" id="tab-4" aria-controls="week-4" aria-selected="false" tabindex="-1" data-week="4">Minggu 4 · Deload</button>
+      </div>
+
+      <div class="week-panel" role="tabpanel" id="week-1" aria-labelledby="tab-1" tabindex="0">
+        <h3>Minggu 1 — balik lagi setelah istirahat panjang</h3>
+        <p>Anggap ini tes ulang teknik, bukan pembuktian. Catat rep jujur tiap set di catatan HP kamu.</p>
+        <ul>
+          <li>3 set per gerakan, tempo normal, RIR 3 (masih ada 3 rep tersisa).</li>
+          <li>Push-up boleh pakai tangan di kursi/sofa kalau versi lantai belum rapi.</li>
+          <li>Jangan kejar pegal. Target akhir sesi: merasa "bisa masih 2–3 rep lagi".</li>
+        </ul>
+      </div>
+      <div class="week-panel" role="tabpanel" id="week-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <h3>Minggu 2 — naikkan rep, bukan drama</h3>
+        <p>Kalau minggu 1 selesai tanpa nyeri, tambah 1–2 rep di setiap set yang sama.</p>
+        <ul>
+          <li>Contoh: push-up 6–6–6 → 7–7–8. Squat 10–10–10 → 11–11–12.</li>
+          <li>Istirahat tetap 45 detik. RIR turun ke 2.</li>
+          <li>Berat badan naik 0,25–0,5 kg dalam seminggu itu sudah sukses.</li>
+        </ul>
+      </div>
+      <div class="week-panel" role="tabpanel" id="week-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <h3>Minggu 3 — eksentris lambat</h3>
+        <p>Rep sudah stabil? Perpanjang waktu otot bekerja tanpa nambah alat.</p>
+        <ul>
+          <li>Turun 3 detik di push-up, squat, dan pike push-up. Naik tetap explosif tapi terkontrol.</li>
+          <li>Istirahat boleh dipangkas 45 → 35 detik hanya kalau rep tidak turun.</li>
+          <li>Decline push-up dan step-up baru dipakai kalau versi minggu 2 masih mudah.</li>
+        </ul>
+      </div>
+      <div class="week-panel" role="tabpanel" id="week-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <h3>Minggu 4 — deload, then level up</h3>
+        <p>Sengaja ringan supaya sendi, bahu, dan sistem saraf pulih sebelum siklus berikutnya.</p>
+        <ul>
+          <li>2 set per gerakan, 60% dari rep minggu 3, RIR 4.</li>
+          <li>Pilih variasi paling ringan: push-up incline, squat biasa, pike di dinding.</li>
+          <li>Selesai minggu 4, ulang minggu 1 dengan variasi naik: incline → lantai → decline; squat → split squat → step-up; pike → pike kaki dinaikkan.</li>
+        </ul>
+      </div>
+
+      <div class="days">
+        <article class="day reveal" data-day="senin">
+          <div class="day-head">
+            <p class="day-kicker">Hari 01</p>
+            <h3>Senin · Upper A</h3>
+            <p class="day-focus">Dada, bahu, punggung, core</p>
+            <span class="day-meta">±26 menit · 15 set</span>
+          </div>
+          <p class="block-label">Pemanasan · 4 menit</p>
+          <p class="warmup">Arm circle 30" · Cat–cow 30" · Squat 10 · Scap push-up 10 · Plank tap 20"</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Push-up (incline jika perlu)</span><span class="ex-dose">3 × 6–10 · 45"</span></li>
+            <li><span class="ex-name">Table row / prone swimmer</span><span class="ex-dose">3 × 8–12 · 45"</span></li>
+            <li><span class="ex-name">Pike push-up</span><span class="ex-dose">3 × 5–8 · 45"</span></li>
+            <li><span class="ex-name">Prone Y–T–W</span><span class="ex-dose">2 × 10/bentuk · 30"</span></li>
+            <li><span class="ex-name">Plank shoulder tap</span><span class="ex-dose">2 × 20 tap · 30"</span></li>
+            <li><span class="ex-name">Dead bug</span><span class="ex-dose">2 × 8/sisi · 30"</span></li>
+          </ol>
+          <p class="tip"><strong>Teknik:</strong> meja untuk table row harus benar-benar stabil — tarik pelan dulu sebelum menggantung. Kalau ragu, pakai prone swimmer saja.</p>
+          <div class="day-foot"><button class="done-btn" type="button" aria-pressed="false">Tandai selesai</button></div>
+        </article>
+
+        <article class="day reveal" data-day="selasa">
+          <div class="day-head">
+            <p class="day-kicker">Hari 02</p>
+            <h3>Selasa · Lower A</h3>
+            <p class="day-focus">Kaki, glutes, betis, core</p>
+            <span class="day-meta">±27 menit · 16 set</span>
+          </div>
+          <p class="block-label">Pemanasan · 4 menit</p>
+          <p class="warmup">Hip circle 30" · Cat–cow 30" · Squat 10 · Glute bridge 10 · Calf raise 15</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Squat, tempo 3-1-1</span><span class="ex-dose">3 × 10–15 · 45"</span></li>
+            <li><span class="ex-name">Glute bridge, satu kaki</span><span class="ex-dose">3 × 10/sisi · 45"</span></li>
+            <li><span class="ex-name">Split squat (kursi stabil)</span><span class="ex-dose">3 × 8/sisi · 45"</span></li>
+            <li><span class="ex-name">Calf raise</span><span class="ex-dose">3 × 15–20 · 30"</span></li>
+            <li><span class="ex-name">Side plank</span><span class="ex-dose">2 × 30"/sisi · 30"</span></li>
+            <li><span class="ex-name">Hollow hold</span><span class="ex-dose">2 × 20" · 30"</span></li>
+          </ol>
+          <p class="tip"><strong>Teknik:</strong> kursi tidak boleh bergerak atau beroda. Kalau split squat bikin lutut tidak nyaman, kembali ke squat biasa sampai minggu 2.</p>
+          <div class="day-foot"><button class="done-btn" type="button" aria-pressed="false">Tandai selesai</button></div>
+        </article>
+
+        <article class="day rest reveal" data-day="rabu">
+          <div class="day-head">
+            <p class="day-kicker">Hari 03 · Pulih</p>
+            <h3>Rabu · Recovery</h3>
+            <p class="day-focus">Mobilitas ringan, bukan latihan</p>
+            <span class="day-meta">±8 menit + jalan santai</span>
+          </div>
+          <p class="block-label">Rutinitas ringan</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Cat–cow</span><span class="ex-dose">10 repetisi · 30"</span></li>
+            <li><span class="ex-name">Hip flexor stretch</span><span class="ex-dose">60"/sisi</span></li>
+            <li><span class="ex-name">Doorway chest stretch</span><span class="ex-dose">60"/sisi</span></li>
+            <li><span class="ex-name">Child pose + napas lambat</span><span class="ex-dose">90"</span></li>
+          </ol>
+          <p class="tip"><strong>Bonus:</strong> jalan santai 10–15 menit setelah makan malam. Tidak dihitung sebagai sesi latihan.</p>
+          <div class="day-foot"><p class="muted-note">Hari ini bukan sesi wajib — tidak masuk hitungan 5 hari.</p></div>
+        </article>
+
+        <article class="day reveal" data-day="kamis">
+          <div class="day-head">
+            <p class="day-kicker">Hari 04</p>
+            <h3>Kamis · Upper B</h3>
+            <p class="day-focus">Dada atas, bahu, punggung</p>
+            <span class="day-meta">±26 menit · 15 set</span>
+          </div>
+          <p class="block-label">Pemanasan · 4 menit</p>
+          <p class="warmup">Arm circle 30" · Scap push-up 12 · Wall slide 10 · Cat–cow 30" · Plank tap 20"</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Decline push-up (kaki dinaikkan)</span><span class="ex-dose">3 × 6–10 · 45"</span></li>
+            <li><span class="ex-name">Table row, grip netral</span><span class="ex-dose">3 × 8–12 · 45"</span></li>
+            <li><span class="ex-name">Wall slide + wall walk</span><span class="ex-dose">3 × 8–10 · 30"</span></li>
+            <li><span class="ex-name">Reverse snow angel</span><span class="ex-dose">2 × 12 · 30"</span></li>
+            <li><span class="ex-name">Diamond push-up</span><span class="ex-dose">2 × 6–10 · 45"</span></li>
+            <li><span class="ex-name">Dead bug</span><span class="ex-dose">2 × 8/sisi · 30"</span></li>
+          </ol>
+          <p class="tip"><strong>Teknik:</strong> decline push-up lebih berat di bahu. Kalau terasa "nyelekit", ganti push-up biasa. Progresi tidak boleh bikin nyeri.</p>
+          <div class="day-foot"><button class="done-btn" type="button" aria-pressed="false">Tandai selesai</button></div>
+        </article>
+
+        <article class="day reveal" data-day="jumat">
+          <div class="day-head">
+            <p class="day-kicker">Hari 05</p>
+            <h3>Jumat · Lower B</h3>
+            <p class="day-focus">Tunggal kaki, posterior, core</p>
+            <span class="day-meta">±26 menit · 15 set</span>
+          </div>
+          <p class="block-label">Pemanasan · 4 menit</p>
+          <p class="warmup">Hip circle 30" · Bird dog 10/sisi · Squat 10 · Ankle rock 10/sisi · Calf raise 15</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Step-up, turun 3 detik</span><span class="ex-dose">3 × 8/sisi · 45"</span></li>
+            <li><span class="ex-name">Single-leg RDL (bodyweight)</span><span class="ex-dose">3 × 10/sisi · 45"</span></li>
+            <li><span class="ex-name">Sumo squat</span><span class="ex-dose">3 × 12–15 · 45"</span></li>
+            <li><span class="ex-name">Single-leg calf raise</span><span class="ex-dose">2 × 12/sisi · 30"</span></li>
+            <li><span class="ex-name">Bird dog</span><span class="ex-dose">2 × 10/sisi · 30"</span></li>
+            <li><span class="ex-name">Side plank</span><span class="ex-dose">2 × 30"/sisi · 30"</span></li>
+          </ol>
+          <p class="tip"><strong>Teknik:</strong> RDL itu gerakan engsel di pinggang, punggung tetap lurus. Kalau sulit seimbang, taruh satu tangan di dinding.</p>
+          <div class="day-foot"><button class="done-btn" type="button" aria-pressed="false">Tandai selesai</button></div>
+        </article>
+
+        <article class="day reveal" data-day="sabtu">
+          <div class="day-head">
+            <p class="day-kicker">Hari 06 · Fokus</p>
+            <h3>Sabtu · Dada &amp; Bahu</h3>
+            <p class="day-focus">Prioritas bidang dada + bahu</p>
+            <span class="day-meta">±21 menit · 11 set</span>
+          </div>
+          <p class="block-label">Pemanasan · 4 menit</p>
+          <p class="warmup">Arm circle 30" · Scap push-up 12 · Wall slide 10 · Plank tap 20" · Cat–cow 30"</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Push-up pyramid: 8 · 10 · max−2</span><span class="ex-dose">3 set · 60"</span></li>
+            <li><span class="ex-name">Pike push-up</span><span class="ex-dose">3 × 5–8 · 45"</span></li>
+            <li><span class="ex-name">Slow push-up, 4" turun</span><span class="ex-dose">2 × 6–8 · 45"</span></li>
+            <li><span class="ex-name">Prone Y raise</span><span class="ex-dose">2 × 12 · 30"</span></li>
+            <li><span class="ex-name">Plank</span><span class="ex-dose">1 × 45" · 30"</span></li>
+          </ol>
+          <p class="tip"><strong>Boleh dilewati:</strong> ini hari tambahan buat target dada dan bahu. Kalau masih pegal atau capek, skip — 4 hari pun tetap valid.</p>
+          <div class="day-foot"><button class="done-btn" type="button" aria-pressed="false">Tandai selesai</button></div>
+        </article>
+
+        <article class="day rest reveal" data-day="minggu">
+          <div class="day-head">
+            <p class="day-kicker">Hari 07 · Pulih</p>
+            <h3>Minggu · Istirahat penuh</h3>
+            <p class="day-focus">Tumbuh terjadi di sini</p>
+            <span class="day-meta">Tidak ada latihan</span>
+          </div>
+          <p class="block-label">Yang perlu dilakukan</p>
+          <ol class="ex-list">
+            <li><span class="ex-name">Tidur 8–9 jam</span><span class="ex-dose">tiap malam</span></li>
+            <li><span class="ex-name">Timbang badan pagi hari</span><span class="ex-dose">1 × seminggu</span></li>
+            <li><span class="ex-name">Siapkan makanan minggu depan</span><span class="ex-dose">15 menit</span></li>
+          </ol>
+          <p class="tip"><strong>Evaluasi:</strong> berat naik 0,25–0,5 kg? Lanjutkan pola makan. Stagnan 2 minggu? Tambah 100–150 kcal/hari.</p>
+          <div class="day-foot"><p class="muted-note">Catat progres dan foto tiap 2 minggu, bukan tiap hari.</p></div>
+        </article>
+      </div>
+      <p class="muted-note">Centang "Tandai selesai" untuk menyimpan progres di browser ini. Tombol timer istirahat ada di bawah layar.</p>
+    </div>
+  </section>
+
+  <section id="nutrisi" aria-labelledby="nutrisi-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Bahan bakar</p>
+          <h2 id="nutrisi-title" class="serif">51 kg mau jadi berotot: makanannya harus naik.</h2>
+        </div>
+        <p class="meta">Latihan hanya memberi sinyal. Otot dibangun dari kalori, protein, dan tidur.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card nutri-card reveal">
+          <span class="num">01</span>
+          <h3>Protein 60–80 g/hari</h3>
+          <p>Sekitar 1,2–1,6 g per kg berat badan. Bagi ke 3–4 makan: telur, ayam, ikan, tempe, tahu, susu, kacang.</p>
+        </article>
+        <article class="card nutri-card reveal">
+          <span class="num">02</span>
+          <h3>Surplus kecil +200–300 kcal</h3>
+          <p>Tambah ½ porsi nasi plus 1 telur atau segelas susu tiap hari. Jangan "dirty bulk" — kenaikan lemak berlebih bikin definisi hilang.</p>
+        </article>
+        <article class="card nutri-card reveal">
+          <span class="num">03</span>
+          <h3>Tidur 8–9 jam</h3>
+          <p>Remaja butuh 8–10 jam. Kurang tidur menurunkan performa dan nafsu makan sekaligus, jadi latihan jadi sia-sia.</p>
+        </article>
+        <article class="card nutri-card reveal">
+          <span class="num">04</span>
+          <h3>Ukur yang benar</h3>
+          <p>Timbang 1×/minggu pagi, foto 2 minggu sekali. Target naik 0,25–0,5 kg/minggu. Berat turun berarti kalori masih kurang.</p>
+        </article>
+      </div>
+      <p class="tip" style="margin-top:18px"><strong>Soal "definisi":</strong> di 51 kg dengan target massa, jangan defisit kalori dulu. Fokus 8–12 minggu menambah otot; garis otot mengikuti setelah massanya ada.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pertanyaan umum</p>
+          <h2 id="faq-title" class="serif">Sebelum kamu mulai.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Bodyweight saja bisa bikin dada bidang dan bahu tebal?</summary>
+          <p>Bisa, tapi lebih lambat daripada pakai beban. Kuncinya progresi: push-up incline → lantai → decline → pyramid, ditambah pike push-up untuk bahu. Dengan gizi dan tidur yang pas, perubahan nyata biasanya mulai terlihat dalam 8–12 minggu. Kalau kemudian ada akses gym, dumbbell dan barbell mempercepat proses dengan prinsip yang sama.</p>
+        </details>
+        <details>
+          <summary>Kenapa tidak latihan sampai gagal saja?</summary>
+          <p>Kamu masih bertumbuh dan baru kembali setelah istirahat. Failure sering merusak teknik, membebani bahu, dan memperlambat pemulihan. RIR 2–3 memberi stimulasi otot yang hampir sama dengan risiko jauh lebih kecil. Progres datang dari penambahan rep dan tempo, bukan dari memaksa set terakhir.</p>
+        </details>
+        <details>
+          <summary>Boleh pakai creatine atau suplemen massa?</summary>
+          <p>Untuk usia 16 tahun, belum perlu. Protein dan kalori dari makanan jauh lebih penting. Suplemen anabolik dan "mass gainer" keras harus dihindari. Kalau tetap ingin suplemen apa pun, diskusikan dulu dengan orang tua dan dokter.</p>
+        </details>
+        <details>
+          <summary>Sabtu dilewati, apakah program gagal?</summary>
+          <p>Tidak. Lima hari adalah target, bukan kewajiban mutlak. Kalau masih pegal atau lelah, skip Sabtu dan lanjutkan Senin. Konsistensi 4 hari selama 12 minggu jauh lebih baik daripada 5 hari lalu cedera dan berhenti.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Dibuat khusus untuk profil: 16 tahun · ±167 cm · 51 kg · bodyweight only · 5 hari · &lt;30 menit/sesi. Bukan pengganti pemeriksaan medis. Progresi aman &gt; progresi agresif.</div>
+</footer>
+
+<div class="timer" role="region" aria-label="Timer istirahat">
+  <div class="timer-left">
+    <span class="timer-label">Istirahat</span>
+    <span class="timer-time" id="timerTime" aria-hidden="true">0:45</span>
+  </div>
+  <div class="timer-controls">
+    <button class="preset" type="button" data-seconds="30" aria-pressed="false">30</button>
+    <button class="preset" type="button" data-seconds="45" aria-pressed="true">45</button>
+    <button class="preset" type="button" data-seconds="60" aria-pressed="false">60</button>
+    <button class="timer-btn" type="button" id="timerToggle" aria-label="Mulai timer istirahat">Mulai</button>
+    <button class="timer-btn reset" type="button" id="timerReset" aria-label="Ulangi timer">↺</button>
+  </div>
+  <p class="sr-only" id="timerStatus" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE_DONE = "ectomorph-plan-done-v1";
+  var STORE_WEEK = "ectomorph-plan-week-v1";
+  var TRAIN_DAYS = ["senin", "selasa", "kamis", "jumat", "sabtu"];
+  var done = new Set();
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* mode privat: progres tidak disimpan */ }
+  }
+
+  try {
+    var saved = JSON.parse(safeGet(STORE_DONE) || "[]");
+    if (Array.isArray(saved)) {
+      saved.forEach(function (day) { if (TRAIN_DAYS.indexOf(day) !== -1) done.add(day); });
+    }
+  } catch (e) { done = new Set(); }
+
+  var fill = document.getElementById("progressFill");
+  var progressText = document.getElementById("progressText");
+
+  function renderProgress() {
+    var count = 0;
+    document.querySelectorAll(".done-btn").forEach(function (btn) {
+      var day = btn.closest(".day").dataset.day;
+      var active = done.has(day);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = active ? "✓ Selesai — klik untuk urung" : "Tandai selesai";
+      if (active) count++;
+    });
+    fill.style.setProperty("--p", String(count / TRAIN_DAYS.length));
+    progressText.textContent = count + " / " + TRAIN_DAYS.length + " sesi";
+  }
+
+  document.querySelectorAll(".done-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var day = btn.closest(".day").dataset.day;
+      if (done.has(day)) done.delete(day); else done.add(day);
+      safeSet(STORE_DONE, JSON.stringify(Array.from(done)));
+      renderProgress();
+    });
+  });
+  renderProgress();
+
+  // Tabs minggu: klik + navigasi keyboard panah.
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectWeek(index, focus) {
+    tabs.forEach(function (tab, i) {
+      var active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    });
+    if (focus) tabs[index].focus();
+    safeSet(STORE_WEEK, String(index + 1));
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectWeek(i, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); selectWeek(next, true); }
+    });
+  });
+  var savedWeek = parseInt(safeGet(STORE_WEEK), 10);
+  if (savedWeek >= 1 && savedWeek <= 4) selectWeek(savedWeek - 1, false);
+
+  // Timer istirahat.
+  var remaining = 45;
+  var preset = 45;
+  var interval = null;
+  var timeEl = document.getElementById("timerTime");
+  var toggle = document.getElementById("timerToggle");
+  var statusEl = document.getElementById("timerStatus");
+  var presets = Array.prototype.slice.call(document.querySelectorAll(".preset"));
+
+  function format(seconds) { return "0:" + String(seconds).padStart(2, "0"); }
+  function paint() { timeEl.textContent = format(remaining); }
+  function pause() {
+    if (interval) { clearInterval(interval); interval = null; }
+    toggle.textContent = "Mulai";
+    toggle.setAttribute("aria-label", "Mulai timer istirahat");
+  }
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.26);
+    } catch (e) { /* audio tidak tersedia: cukup notifikasi teks */ }
+  }
+  function start() {
+    if (interval) return;
+    if (remaining <= 0) remaining = preset;
+    toggle.textContent = "Jeda";
+    toggle.setAttribute("aria-label", "Jeda timer istirahat");
+    interval = setInterval(function () {
+      remaining--;
+      paint();
+      if (remaining <= 0) {
+        pause();
+        remaining = preset;
+        statusEl.textContent = "Istirahat selesai. Lanjut set berikutnya.";
+        beep();
+      }
+    }, 1000);
+  }
+  toggle.addEventListener("click", function () { if (interval) pause(); else start(); });
+  document.getElementById("timerReset").addEventListener("click", function () {
+    pause(); remaining = preset; paint();
+    statusEl.textContent = "Timer diulang.";
+  });
+  presets.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pause();
+      preset = parseInt(btn.dataset.seconds, 10);
+      remaining = preset;
+      presets.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      paint();
+    });
+  });
+  paint();
+
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+
+  // Scroll reveal, mati otomatis kalau reduced-motion.
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    reveals.forEach(function (el) { observer.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
