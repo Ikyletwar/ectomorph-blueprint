@@ -15,7 +15,7 @@
 
 <br><br>
 
-<a href="#mulai"><b>🚀 Mulai</b></a> · <a href="#siklus"><b>🔁 Siklus</b></a> · <a href="#jadwal"><b>📅 Jadwal</b></a> · <a href="#kontrol"><b>🎛 Kontrol</b></a> · <a href="#faq"><b>💬 FAQ</b></a>
+<a href="#mulai"><b>🚀 Mulai</b></a> · <a href="#siklus"><b>🔁 Siklus</b></a> · <a href="#jadwal"><b>📅 Jadwal</b></a> · <a href="#gerakan"><b>🎬 Gerakan</b></a> · <a href="#kontrol"><b>🎛 Kontrol</b></a> · <a href="#faq"><b>💬 FAQ</b></a>
 
 </div>
 
@@ -183,6 +183,46 @@ BODYWEIGHT  ██████████████░░  TANPA ALAT, TANPA 
 
 ---
 
+<a id="gerakan"></a>
+
+## 🎬 Pustaka gerakan — 34 animasi tertanam
+
+HTML-nya sekarang punya bagian **Pustaka gerakan**. Nama latihan di jadwal juga bisa diklik untuk membuka animasi yang sama di jendela detail.
+
+| Yang ada | Cara pakai |
+| :-- | :-- |
+| Filter kategori | Dada · Bahu · Punggung · Kaki · Core · Mobilitas |
+| Pencarian | Ketik nama gerakan, otot, atau kata kunci teknik |
+| Detail gerakan | Klik kartu / nama latihan → animasi, 3 poin teknik, dan kredit sumber |
+| Navigasi cepat | Tombol **Sebelumnya** / **Berikutnya** di jendela detail |
+| Reduced motion | Animasi otomatis diganti frame statis kalau sistem meminta reduced-motion |
+
+<details>
+<summary><b>🔐 Kenapa animasinya tetap jalan offline?</b></summary>
+
+Frame sumber diunduh sekali saat build, dipilih maksimal 6 frame, diresize ke 240 × 180 px, dikuantifikasi ke 64 warna, lalu disisipkan sebagai **data URI** di dalam `index.html`. Jadi tidak ada `<img src="https://…">`, `fetch()`, atau CDN yang dipanggil saat halaman dibuka.
+
+Ukuran `index.html` naik menjadi ±1,5 MB — Still frame dipakai di kartu supaya 34 GIF tidak beranimasi bersamaan; GIF hanya jalan di jendela detail.
+
+</details>
+
+<details>
+<summary><b>📑 Sumber & lisensi aset</b></summary>
+
+| Sumber | Lisensi | Dipakai untuk |
+| :-- | :-- | :-- |
+| [Everkinetic · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Animations_of_physical_exercises) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Push-up, body row, supermans, side plank, crunch, squat, bridging, calf raise, wide squat, ankle/knee circle |
+| [CDC · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:CDC_strength_training_for_older_adults) | Public domain | Step-up, toe stand, chest stretch, wall push-up |
+| [Danielflefil · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pike_Push_Ups.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Pike push-up |
+| [VideoPlasty · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Arm circle, cat–cow, child pose |
+| [ExerciseDB V1 · AscendAPI](https://oss.exercisedb.dev/docs) | Non-komersial + atribusi | Incline/decline/diamond/scap push-up, dead bug, split squat, plank, plank tap, single-leg calf, RDL, wall drill, hip-flexor stretch |
+
+Beberapa gerakan tidak punya aset gratis yang benar-benar spesifik (mis. wall slide, bird dog, reverse snow angel, child pose). Untuk itu, jendela detail menampilkan catatan **"ilustrasi pola gerakan terdekat"** — tekstual di jadwal tetap menjadi sumber kebenaran teknik. Turunan CC BY-SA tetap mengikuti CC BY-SA; aset CDC berstatus domain publik.
+
+</details>
+
+---
+
 <a id="kontrol"></a>
 
 ## 🎛 Kontrol yang benar-benar jalan di browser
@@ -196,7 +236,8 @@ BODYWEIGHT  ██████████████░░  TANPA ALAT, TANPA 
 | ⏱ Timer istirahat | Pilih `30 / 45 / 60`, lalu **Mulai** | Hitung mundur, jeda, ulang, bunyi + notifikasi teks |
 | 🗓 Tab minggu | Klik tab, atau `←` / `→` / `Home` / `End` | `aria-selected` berpindah, panel minggu berganti |
 | 🖨 Cetak / PDF | Tombol **Cetak / simpan PDF** | UI kontrol disembunyikan, jadwal rapi di kertas |
-| ♿ Reduced motion | Aktifkan di sistem operasi | Scroll reveal otomatis mati, tanpa konten tersembunyi |
+| 🎬 Pustaka gerakan | Klik nama latihan / kartu animasi | Filter, pencarian, animasi + kredit per gerakan |
+| ♿ Reduced motion | Aktifkan di sistem operasi | Scroll reveal mati dan animasi gerakan diganti frame statis |
 
 </details>
 
@@ -267,7 +308,7 @@ Badge di atas bukan hiasan. Setiap push menjalankan [`scripts/validate.py`](scri
 
 ```bash
 python3 scripts/validate.py
-# VALIDASI LOLOS: HTML, aria, CSS, mandiri, sintaks JS
+# VALIDASI LOLOS: HTML, aria, CSS, mandiri, 2 script JS
 ```
 
 Pemeriksaan mencakup ID duplikat, target `aria-controls`/`aria-labelledby`, tag seimbang, brace CSS, nol permintaan eksternal, dan `node --check` untuk script inline.
@@ -283,7 +324,8 @@ ectomorph-blueprint/
 │   ├── hero-loop.gif           # animasi pembuka (dibuat via script)
 │   └── week-cycle.gif          # animasi siklus 4 minggu
 ├── scripts/
-│   ├── make_assets.py          # generator GIF, butuh Pillow
+│   ├── make_assets.py          # generator GIF README, butuh Pillow
+│   ├── build_moves.py          # download + optimasi + embed animasi gerakan
 │   └── validate.py             # validator tanpa dependency
 ├── .github/workflows/validate.yml
 ├── LICENSE
@@ -310,7 +352,9 @@ Program ini adalah panduan latihan umum, **bukan saran medis**. Masih dalam masa
 
 ## 📄 Lisensi
 
-MIT — bebas dipakai dan dimodifikasi. Lihat [LICENSE](LICENSE).
+Kode halaman dan skrip: MIT — bebas dipakai dan dimodifikasi. Lihat [LICENSE](LICENSE).
+
+Aset animasi mengikuti lisensi masing-masing seperti yang tercantum di bagian [Pustaka gerakan](#gerakan): CC BY-SA 3.0 / CC BY-SA 4.0 / public domain / ExerciseDB non-komersial + atribusi. Campuran lisensi ini tidak mengubah lisensi kode MIT, tetapi turunan aset CC BY-SA wajib tetap CC BY-SA.
 
 <div align="center">
 
