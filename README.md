@@ -187,22 +187,22 @@ BODYWEIGHT  ██████████████░░  TANPA ALAT, TANPA 
 
 ## 🎬 Pustaka gerakan — 34 animasi tertanam
 
-HTML-nya sekarang punya bagian **Pustaka gerakan**. Nama latihan di jadwal juga bisa diklik untuk membuka animasi yang relevan di jendela detail. Judul kartu mengikuti **nama aset aslinya**; bila asetnya bukan gerakan yang persis sama, kartu diberi penanda **referensi** dan jendela detail menjelaskan bedanya. Nama gerakan yang harus dilakukan tetap mengikuti teks jadwal.
+HTML-nya sekarang punya bagian **Pustaka gerakan**. Nama latihan di jadwal juga bisa diklik untuk membuka animasi yang relevan di jendela detail. Setiap gerakan punya animasi sendiri — tidak ada GIF yang dipakai ulang. Dari 34 entri, 18 adalah ilustrasi vektor orisinal yang digambar lokal untuk gerakan yang tidak punya aset gratis berlisensi jelas; sisanya memakai sumber kredit di bawah.
 
 | Yang ada | Cara pakai |
 | :-- | :-- |
 | Filter kategori | Dada · Bahu · Punggung · Kaki · Core · Mobilitas |
 | Pencarian | Ketik nama gerakan, otot, atau kata kunci teknik |
-| Detail gerakan | Klik kartu / nama latihan → animasi sesuai judul kartu, 3 poin teknik aset, kredit, dan catatan referensi bila ada |
+| Detail gerakan | Klik kartu / nama latihan → animasi sesuai judul kartu, 3 poin teknik, kredit sumber, dan penanda tempo/skema bila ada |
 | Navigasi cepat | Tombol **Sebelumnya** / **Berikutnya** di jendela detail |
 | Reduced motion | Animasi otomatis diganti frame statis kalau sistem meminta reduced-motion |
 
 <details>
 <summary><b>🔐 Kenapa animasinya tetap jalan offline?</b></summary>
 
-Frame sumber diunduh sekali saat build, dipilih maksimal 6 frame, diresize ke 240 × 180 px, dikuantifikasi ke 64 warna, lalu disisipkan sebagai **data URI** di dalam `index.html`. Jadi tidak ada `<img src="https://…">`, `fetch()`, atau CDN yang dipanggil saat halaman dibuka.
+Frame sumber diunduh sekali saat build; ilustrasi orisinal digambar lokal. Semua frame dipilih maksimal 6, diresize ke 240 × 180 px, dikuantifikasi ke 64 warna, lalu disisipkan sebagai **data URI** di dalam `index.html`. Jadi tidak ada `<img src="https://…">`, `fetch()`, atau CDN yang dipanggil saat halaman dibuka.
 
-Ukuran `index.html` naik menjadi ±1,5 MB — Still frame dipakai di kartu supaya 34 GIF tidak beranimasi bersamaan; GIF hanya jalan di jendela detail.
+Ukuran `index.html` menjadi ±1,6 MB — still frame dipakai di kartu supaya 34 GIF tidak beranimasi bersamaan; GIF hanya jalan di jendela detail.
 
 </details>
 
@@ -211,13 +211,13 @@ Ukuran `index.html` naik menjadi ±1,5 MB — Still frame dipakai di kartu supay
 
 | Sumber | Lisensi | Dipakai untuk |
 | :-- | :-- | :-- |
-| [Everkinetic · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Animations_of_physical_exercises) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Push-up, body row, supermans, side plank, crunch, squat, bridging, calf raise, wide squat, ankle/knee circle |
-| [CDC · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:CDC_strength_training_for_older_adults) | Public domain | Step-up, toe stand, chest stretch, wall push-up |
+| [Everkinetic · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Animations_of_physical_exercises) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Push-up, side plank, sumo squat, glute bridge, calf raise, ankle circles |
+| [CDC · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:CDC_strength_training_for_older_adults) | Public domain | Step-up, chest stretch |
 | [Danielflefil · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pike_Push_Ups.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Pike push-up |
-| [VideoPlasty · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Warm-up loop (referensi arm circle), yoga balance loop (referensi cat–cow / child pose) |
-| [ExerciseDB V1 · AscendAPI](https://oss.exercisedb.dev/docs) | Non-komersial + atribusi | Incline/decline/diamond/scap push-up, dead bug, split squat, plank, plank tap, single-leg calf, RDL, wall drill, hip-flexor stretch |
+| [ExerciseDB V1 · AscendAPI](https://oss.exercisedb.dev/docs) | Non-komersial + atribusi | Incline/decline/diamond/scap push-up, dead bug, split squat, single-leg calf raise |
+| Ilustrasi orisinal Ectomorph Blueprint | [MIT](LICENSE) | Slow/pyramid push-up, wall drill, table row, prone Y–T–W / prone Y / reverse snow angel / bird dog, plank / shoulder tap, hollow hold, squat tempo, single-leg RDL, cat–cow / child pose, hip flexor stretch, arm / hip circle |
 
-Beberapa gerakan tidak punya aset gratis yang benar-benar spesifik (mis. wall slide, bird dog, reverse snow angel, child pose, hip circle). Untuk itu, judul kartu mengikuti aset yang dipakai — misalnya **Superman · referensi bird dog** atau **Knee circles · referensi hip circle** — dan catatan di jendela detail menyatakan bahwa gerakan target tetap mengikuti jadwal. Audit label vs metadata sumber dilakukan pada 28 Nov 2026: 14 entri pas satu-ke-satu, 7 entri mendekati dengan catatan, 13 entri direlabel ke nama aset aslinya. Turunan CC BY-SA tetap mengikuti CC BY-SA; aset CDC berstatus domain publik.
+Audit 28 Nov 2026 menemukan 27 animasi unik dari 34 entri: GIF yang sama dipakai ulang untuk 3 push-up, 4 Superman, scap/wall drill, dan cat–cow/child pose. Audit 29 Nov 2026: semua duplikat dihapus. Gerakan yang tidak punya aset gratis eksak — misalnya wall slide, bird dog, reverse snow angel, child pose, dan hip circle — sekarang memakai ilustrasi vektor orisinal yang menggambarkan gerakan targetnya, bukan GIF pinjaman. Turunan CC BY-SA tetap mengikuti CC BY-SA; aset CDC berstatus domain publik; ExerciseDB hanya untuk pemakaian personal/educational non-komersial.
 
 </details>
 
@@ -325,6 +325,7 @@ ectomorph-blueprint/
 │   └── week-cycle.gif          # animasi siklus 4 minggu
 ├── scripts/
 │   ├── make_assets.py          # generator GIF README, butuh Pillow
+│   ├── draw_moves.py           # generator vektor orisinal, butuh Pillow
 │   ├── build_moves.py          # download + optimasi + embed animasi gerakan
 │   └── validate.py             # validator tanpa dependency
 ├── .github/workflows/validate.yml

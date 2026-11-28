@@ -23,6 +23,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from draw_moves import custom_frames
+
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
 CACHE = Path("/tmp/opencode/move-cache")
@@ -63,6 +65,12 @@ GROUPS = {
         "licenseUrl": "https://oss.exercisedb.dev/docs",
         "note": "GIF 180p ExerciseDB, diresize dan dikompres. Dipakai untuk projek personal/eduikatif non-komersial.",
     },
+    "original": {
+        "name": "Ilustrasi orisinal Ectomorph Blueprint",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/Ikyletwar/ectomorph-blueprint/blob/main/LICENSE",
+        "note": "Stick-figure digambar lokal dengan Pillow; tidak ada aset pihak ketiga.",
+    },
 }
 
 
@@ -84,12 +92,15 @@ def edb_page(ex_id: str) -> str:
     return "https://oss.exercisedb.dev/api/v1/exercises/" + ex_id
 
 
+def custom(name: str) -> list[str]:
+    return ["custom:" + name]
+
+
 MOVES = [
     {
-        "id": "pushup", "label": "Push-up · referensi incline", "cat": "Dada", "group": "ever",
-        "hint": "Animasi push-up lantai; variasi incline tidak ditampilkan di GIF.",
+        "id": "pushup", "label": "Push-up", "cat": "Dada", "group": "ever",
+        "hint": "Tubuh lurus, siku ~45°, dada turun sampai hampir menyentuh lantai.",
         "steps": ["Tangan sedikit lebih lebar dari bahu.", "Brace perut, jangan biarkan pinggang turun.", "Dorong sampai lengan penuh tanpa mengunci siku."],
-        "note": "Nama kartu mengikuti aset aslinya (Push ups). Jadwal tetap memakai Push-up, dengan opsi incline bila push-up lantai masih berat.",
         "pages": ["https://commons.wikimedia.org/wiki/File:Push_ups_1.svg", "https://commons.wikimedia.org/wiki/File:Push_ups_2.svg"],
         "frames": [wthumb("c/c1/Push_ups_1.svg"), wthumb("2/2c/Push_ups_2.svg")],
     },
@@ -113,20 +124,18 @@ MOVES = [
         "pages": [edb_page("soIB2rj")], "frames": [edb("soIB2rj")],
     },
     {
-        "id": "slow-pushup", "label": "Push-up · referensi slow", "cat": "Dada", "group": "ever",
-        "hint": "Animasi push-up standar; tempo turun 4 detik tidak terlihat di GIF.",
-        "steps": ["Tangan sedikit lebih lebar dari bahu.", "Turunkan dada dengan tubuh lurus.", "Dorong naik sampai lengan penuh."],
-        "note": "Nama kartu mengikuti aset aslinya (Push ups). Gerakan target Slow push-up tetap ada di jadwal; tempo mengikuti teks.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Push_ups_1.svg", "https://commons.wikimedia.org/wiki/File:Push_ups_2.svg"],
-        "frames": [wthumb("c/c1/Push_ups_1.svg"), wthumb("2/2c/Push_ups_2.svg")],
+        "id": "slow-pushup", "label": "Slow push-up", "cat": "Dada", "group": "original",
+        "hint": "Turun 4 detik, tahan 1 detik, naik 1 detik. Tempo ditandai di animasi.",
+        "steps": ["Hitung empat detik saat dada turun.", "Tahan satu detik di posisi bawah.", "Dorong naik dalam satu detik yang kontrol."],
+        "note": "Ilustrasi orisinal dengan penanda tempo; hitungan penuh tetap mengikuti jadwal.",
+        "pages": [], "frames": custom("slow"),
     },
     {
-        "id": "pushup-pyramid", "label": "Push-up · referensi pyramid", "cat": "Dada", "group": "ever",
-        "hint": "Animasi satu push-up; skema 8–10–max−2 tidak dianimasikan.",
-        "steps": ["Tangan sedikit lebih lebar dari bahu.", "Turunkan dada dengan tubuh lurus.", "Dorong naik sampai lengan penuh."],
-        "note": "Nama kartu mengikuti aset aslinya (Push ups). Skema Push-up pyramid tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Push_ups_1.svg", "https://commons.wikimedia.org/wiki/File:Push_ups_2.svg"],
-        "frames": [wthumb("c/c1/Push_ups_1.svg"), wthumb("2/2c/Push_ups_2.svg")],
+        "id": "pushup-pyramid", "label": "Push-up pyramid", "cat": "Dada", "group": "original",
+        "hint": "Tiga tangga set: 8 → 10 → max−2, ditampilkan di samping gerakan.",
+        "steps": ["Set 1: delapan rep rapi.", "Set 2: sepuluh rep.", "Set 3: berhenti saat masih bisa dua rep lagi."],
+        "note": "Ilustrasi orisinal menampilkan skema set; target rep tetap mengikuti jadwal.",
+        "pages": [], "frames": custom("pyramid"),
     },
     {
         "id": "scap-pushup", "label": "Scap push-up", "cat": "Bahu", "group": "edb",
@@ -142,58 +151,47 @@ MOVES = [
         "frames": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pike_Push_Ups.gif/330px-Pike_Push_Ups.gif"],
     },
     {
-        "id": "wall-drill", "label": "Scapula + handstand push-up", "cat": "Bahu", "group": "edb",
-        "hint": "Dua aset berurutan: retraksi bahu lalu press terbalik. Keduanya tanpa dinding.",
-        "steps": ["Scapula push-up: lengan lurus, dada turun sedikit.", "Tulang belikat ditarik menjauh.", "Handstand push-up: kepala turun di antara tangan."],
-        "note": "Nama kartu mengikuti aset aslinya. Wall slide + wall walk tetap ada di jadwal dan harus dilakukan di dinding.",
-        "pages": [edb_page("jV65tKx"), edb_page("rQxwMxO")],
-        "frames": [edb("jV65tKx"), edb("rQxwMxO")],
+        "id": "wall-drill", "label": "Wall slide + walk", "cat": "Bahu", "group": "original",
+        "hint": "Tangan meluncur naik di dinding, lalu kaki melangkah mengikuti.",
+        "steps": ["Punggung, lengan, dan kepala menempel dinding.", "Geser tangan naik tanpa mengangkat bahu.", "Jalan kaki ke dinding sampai tubuh miring, lalu kembali."],
+        "pages": [], "frames": custom("wall"),
     },
     {
-        "id": "table-row", "label": "Table row / swimmer", "cat": "Punggung", "group": "ever",
-        "hint": "Tarik meja ke arah dada; dada tidak boleh menghentak.",
+        "id": "table-row", "label": "Table row", "cat": "Punggung", "group": "original",
+        "hint": "Tarik meja stabil ke arah dada; dada tidak boleh menghentak.",
         "steps": ["Meja benar-benar stabil dan tidak beroda.", "Tarik pelan sampai tulang belikat menyatu.", "Turunkan dengan kontrol 2–3 detik."],
-        "note": "Ilustrasi memakai body row; kalau ragu, ganti prone swimmer seperti di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Body_row_1.svg", "https://commons.wikimedia.org/wiki/File:Body_row_2.svg"],
-        "frames": [wthumb("7/77/Body_row_1.svg"), wthumb("a/ab/Body_row_2.svg")],
+        "note": "Prone swimmer tetap tersedia sebagai alternatif di jadwal.",
+        "pages": [], "frames": custom("table"),
     },
     {
-        "id": "prone-ytw", "label": "Superman · referensi Y–T–W", "cat": "Bahu", "group": "ever",
-        "hint": "Superman: tengkurap, tangan dan kaki terangkat bersamaan. Bukan bentuk Y/T/W.",
-        "steps": ["Berbaring tengkurap, tangan lurus ke depan.", "Angkat tangan dan kaki bersamaan.", "Turunkan pelan ke lantai."],
-        "note": "Nama kartu mengikuti aset aslinya (Supermans). Prone Y–T–W tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Supermans_1.svg", "https://commons.wikimedia.org/wiki/File:Supermans_2.svg"],
-        "frames": [wthumb("7/71/Supermans_1.svg"), wthumb("8/89/Supermans_2.svg")],
+        "id": "prone-ytw", "label": "Prone Y–T–W", "cat": "Bahu", "group": "original",
+        "hint": "Tengkurap, tangan berganti bentuk Y, T, lalu W setinggi bahu.",
+        "steps": ["Dahi tetap rendah, leher panjang.", "Angkat tangan sesuai huruf yang ditampilkan.", "Turunkan pelan sebelum berganti bentuk."],
+        "pages": [], "frames": custom("ytw"),
     },
     {
-        "id": "prone-y", "label": "Superman · referensi prone Y", "cat": "Bahu", "group": "ever",
-        "hint": "Superman: tangan dan kaki naik bersamaan. Prone Y hanya mengangkat tangan membentuk Y.",
-        "steps": ["Berbaring tengkurap, tangan lurus ke depan.", "Angkat tangan dan kaki bersamaan.", "Turunkan pelan ke lantai."],
-        "note": "Nama kartu mengikuti aset aslinya (Supermans). Prone Y raise tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Supermans_1.svg", "https://commons.wikimedia.org/wiki/File:Supermans_2.svg"],
-        "frames": [wthumb("7/71/Supermans_1.svg"), wthumb("8/89/Supermans_2.svg")],
+        "id": "prone-y", "label": "Prone Y raise", "cat": "Bahu", "group": "original",
+        "hint": "Tangan lurus membentuk Y, diangkat 10–20 cm tanpa membiarkan leher tegang.",
+        "steps": ["Perut menempel lantai.", "Ibu jari menghadap langit.", "Angkat dan turunkan tangan secara terkontrol."],
+        "pages": [], "frames": custom("prone-y"),
     },
     {
-        "id": "reverse-snow-angel", "label": "Superman · referensi snow angel", "cat": "Punggung", "group": "ever",
-        "hint": "Superman: tangan dan kaki naik bersamaan. Snow angel menyapu tangan di lantai.",
-        "steps": ["Berbaring tengkurap, tangan lurus ke depan.", "Angkat tangan dan kaki bersamaan.", "Turunkan pelan ke lantai."],
-        "note": "Nama kartu mengikuti aset aslinya (Supermans). Reverse snow angel tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Supermans_1.svg", "https://commons.wikimedia.org/wiki/File:Supermans_2.svg"],
-        "frames": [wthumb("7/71/Supermans_1.svg"), wthumb("8/89/Supermans_2.svg")],
+        "id": "reverse-snow-angel", "label": "Reverse snow angel", "cat": "Punggung", "group": "original",
+        "hint": "Tengkurap, tangan menyapu lantai dari samping ke atas kepala dan kembali.",
+        "steps": ["Dahi dan dada tetap rendah.", "Tangan menyentuh lantai sepanjang gerakan.", "Punggung atas yang bekerja, bukan leher."],
+        "pages": [], "frames": custom("snow"),
     },
     {
-        "id": "plank-tap", "label": "Plank shoulder tap", "cat": "Core", "group": "edb",
-        "hint": "Plank, tap bahu bergantian tanpa pinggang berputar.",
+        "id": "plank-tap", "label": "Plank shoulder tap", "cat": "Core", "group": "original",
+        "hint": "Plank penuh, tap bahu bergantian tanpa pinggang berputar.",
         "steps": ["Kaki lebih lebar = lebih mudah.", "Tahan napas saat menapuk bahu.", "Kalau pinggul goyah, kembali ke versi berlutut."],
-        "note": "GIF menunjukkan versi berlutut; versi jadwal memakai plank penuh.",
-        "pages": [edb_page("h1ezqSu")], "frames": [edb("h1ezqSu")],
+        "pages": [], "frames": custom("tap"),
     },
     {
-        "id": "plank", "label": "Plank", "cat": "Core", "group": "edb",
+        "id": "plank", "label": "Plank", "cat": "Core", "group": "original",
         "hint": "Siku di bawah bahu, perut keras, pinggang tidak turun.",
-        "steps": ["Tarik pusar ke arah tulang belakang.", "Rapuhkan glutes dan paha.", "Tarik napas pendek, jangan tahan terlalu lama."],
-        "note": "GIF menunjukkan front plank berbeban; versi program tanpa beban.",
-        "pages": [edb_page("VBAWRPG")], "frames": [edb("VBAWRPG")],
+        "steps": ["Tarik pusar ke arah tulang belakang.", "Kencangkan glutes dan paha.", "Tarik napas pendek, jangan tahan terlalu lama."],
+        "pages": [], "frames": custom("plank"),
     },
     {
         "id": "side-plank", "label": "Side plank", "cat": "Core", "group": "ever",
@@ -209,19 +207,16 @@ MOVES = [
         "pages": [edb_page("iny3m5y")], "frames": [edb("iny3m5y")],
     },
     {
-        "id": "hollow-hold", "label": "Crunches · referensi hollow hold", "cat": "Core", "group": "ever",
-        "hint": "Crunch dinamis: bahu terangkat berulang. Bukan hollow hold statis.",
-        "steps": ["Berbaring dengan lutut tekuk.", "Angkat bahu dari lantai.", "Turunkan bahu dengan kontrol."],
-        "note": "Nama kartu mengikuti aset aslinya (Crunches). Hollow hold tetap ada di jadwal dan dilakukan statis.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Crunches_1.svg", "https://commons.wikimedia.org/wiki/File:Crunches_2.svg"],
-        "frames": [wthumb("1/11/Crunches_1.svg"), wthumb("9/9d/Crunches_2.svg")],
+        "id": "hollow-hold", "label": "Hollow hold", "cat": "Core", "group": "original",
+        "hint": "Punggung bawah press ke lantai, tangan dan kaki terangkat statis.",
+        "steps": ["Tarik pusar ke lantai.", "Tangan lurus di samping telinga.", "Kalau punggung terangkat, tekuk lutut."],
+        "pages": [], "frames": custom("hollow"),
     },
     {
-        "id": "squat", "label": "Squat tempo 3-1-1", "cat": "Kaki", "group": "ever",
+        "id": "squat", "label": "Squat tempo 3-1-1", "cat": "Kaki", "group": "original",
         "hint": "Turun 3 detik, diam 1, naik 1. Tumit tetap menempel.",
         "steps": ["Duduk ke belakang seperti kursi.", "Lutut mengikuti arah jari kaki.", "Naik dengan mendorong tumit."],
-        "pages": ["https://commons.wikimedia.org/wiki/File:Squats-1.png", "https://commons.wikimedia.org/wiki/File:Squats-2.png"],
-        "frames": [wthumb("5/5d/Squats-1.png"), wthumb("6/6f/Squats-2.png")],
+        "pages": [], "frames": custom("squat"),
     },
     {
         "id": "sumo-squat", "label": "Sumo squat", "cat": "Kaki", "group": "ever",
@@ -264,34 +259,28 @@ MOVES = [
         "pages": [edb_page("0jp9Rlz")], "frames": [edb("0jp9Rlz")],
     },
     {
-        "id": "single-leg-rdl", "label": "Single-leg RDL", "cat": "Kaki", "group": "edb",
-        "hint": "Engsel di pinggang, punggung lurus, kaki belakang mengangkat.",
+        "id": "single-leg-rdl", "label": "Single-leg RDL", "cat": "Kaki", "group": "original",
+        "hint": "Engsel di pinggang tanpa beban, punggung lurus, kaki belakang mengangkat.",
         "steps": ["Tumpu satu kaki, lutut sedikit tekuk.", "Condong ke depan dari pinggul.", "Kembali tegak dengan mendorong tumit."],
-        "note": "GIF memakai dumbbell; di program gerakan ini tanpa beban.",
-        "pages": [edb_page("gKozT8X")], "frames": [edb("gKozT8X")],
+        "pages": [], "frames": custom("rdl"),
     },
     {
-        "id": "bird-dog", "label": "Superman · referensi bird dog", "cat": "Core", "group": "ever",
-        "hint": "Superman: tengkurap, tangan dan kaki naik bersamaan. Bird dog bergantian kiri/kanan.",
-        "steps": ["Berbaring tengkurap, tangan lurus ke depan.", "Angkat tangan dan kaki bersamaan.", "Turunkan pelan ke lantai."],
-        "note": "Nama kartu mengikuti aset aslinya (Supermans). Bird dog tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Supermans_1.svg", "https://commons.wikimedia.org/wiki/File:Supermans_2.svg"],
-        "frames": [wthumb("7/71/Supermans_1.svg"), wthumb("8/89/Supermans_2.svg")],
+        "id": "bird-dog", "label": "Bird dog", "cat": "Core", "group": "original",
+        "hint": "Merangkai, lalu angkat tangan dan kaki seberang bergantian.",
+        "steps": ["Tangan di bawah bahu, lutut di bawah pinggul.", "Angkat tangan kanan dan kaki kiri lurus.", "Turunkan tanpa menggoyang pinggul, lalu ganti sisi."],
+        "pages": [], "frames": custom("bird"),
     },
     {
-        "id": "cat-cow", "label": "Yoga balance loop · referensi cat–cow", "cat": "Mobilitas", "group": "video",
-        "hint": "Aset aslinya adalah pose seimbang satu kaki, bukan Cat–cow.",
-        "steps": ["Berdiri dengan satu kaki sebagai tumpuan.", "Angkat kaki lain dan rentangkan tangan.", "Tahan pose, lalu ganti sisi."],
-        "note": "Nama kartu mengikuti deskripsi aset Commons. Cat–cow tetap ada di jadwal; ikuti hitungan di sana.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Man_Doing_Yoga_GIF_Animation_Loop.gif"],
-        "frames": [EVER + "7/7e/Man_Doing_Yoga_GIF_Animation_Loop.gif"],
+        "id": "cat-cow", "label": "Cat–cow", "cat": "Mobilitas", "group": "original",
+        "hint": "Merangkai, punggung melengkung ke atas lalu turun mengikuti napas.",
+        "steps": ["Tangan dan lutut di lantai.", "Tarik napas: dada turun, punggung melengkung.", "Buang napas: punggung melengkung ke atas."],
+        "pages": [], "frames": custom("catcow"),
     },
     {
-        "id": "hip-flexor-stretch", "label": "Hip flexor stretch", "cat": "Mobilitas", "group": "edb",
+        "id": "hip-flexor-stretch", "label": "Hip flexor stretch", "cat": "Mobilitas", "group": "original",
         "hint": "Lutut belakang di lantai, pinggul didorong ke depan.",
         "steps": ["Berlutut, satu kaki ke depan.", "Punggung tetap tegak.", "Tahan 60 detik per sisi, tarik napas pelan."],
-        "note": "GIF 'world greatest stretch' dipakai sebagai referensi regangan depan pinggul/paha.",
-        "pages": [edb_page("DFGXwZr")], "frames": [edb("DFGXwZr")],
+        "pages": [], "frames": custom("flexor"),
     },
     {
         "id": "chest-stretch", "label": "Doorway chest stretch", "cat": "Mobilitas", "group": "cdc",
@@ -301,35 +290,29 @@ MOVES = [
         "frames": [EVER + "4/41/Chest_stretch-CDC_strength_training_for_older_adults.gif"],
     },
     {
-        "id": "child-pose", "label": "Yoga balance loop · referensi child pose", "cat": "Mobilitas", "group": "video",
-        "hint": "Aset aslinya adalah pose seimbang satu kaki, bukan Child pose / Balasana.",
-        "steps": ["Berdiri dengan satu kaki sebagai tumpuan.", "Angkat kaki lain dan rentangkan tangan.", "Tahan pose, lalu ganti sisi."],
-        "note": "Nama kartu mengikuti deskripsi aset Commons. Child pose tetap ada di jadwal; ikuti durasi di sana.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Man_Doing_Yoga_GIF_Animation_Loop.gif"],
-        "frames": [EVER + "7/7e/Man_Doing_Yoga_GIF_Animation_Loop.gif"],
+        "id": "child-pose", "label": "Child pose", "cat": "Mobilitas", "group": "original",
+        "hint": "Duduk di tumit, dahi di lantai, tangan lurus ke depan, napas pelan.",
+        "steps": ["Lutut selebar pinggul.", "Dahi bersentuhan lantai atau bantal.", "Tarik napas 90 detik, punggung mengendur."],
+        "pages": [], "frames": custom("child"),
     },
     {
-        "id": "arm-circle", "label": "Warm-up loop · referensi arm circle", "cat": "Mobilitas", "group": "video",
-        "hint": "Aset aslinya pemanasan/stretching umum, bukan lingkaran lengan yang spesifik.",
-        "steps": ["Gerakkan tubuh dalam pemanasan ringan.", "Ikuti rentangan yang ditampilkan.", "Lanjut ke gerakan berikutnya tanpa jeda panjang."],
-        "note": "Nama kartu mengikuti deskripsi aset Commons. Arm circle tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif"],
-        "frames": [EVER + "5/5d/Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif"],
+        "id": "arm-circle", "label": "Arm circle", "cat": "Mobilitas", "group": "original",
+        "hint": "Lengan melingkar penuh, kecil lalu besar, dua arah.",
+        "steps": ["Berdiri tegak, bahu rileks.", "Lingkaran 15 detik ke depan.", "Lingkaran 15 detik ke belakang."],
+        "pages": [], "frames": custom("arm"),
     },
     {
-        "id": "ankle-rock", "label": "Ankle / knee circle", "cat": "Mobilitas", "group": "ever",
-        "hint": "Putar pergelangan dan lutut pelan sebelum squat.",
-        "steps": ["Berdiri dengan satu kaki.", "Putar pergelangan 10 kali tiap arah.", "Lanjut ke lutut, lalu ganti kaki."],
+        "id": "ankle-rock", "label": "Ankle circles", "cat": "Mobilitas", "group": "ever",
+        "hint": "Putar pergelangan kaki pelan sebelum squat.",
+        "steps": ["Berdiri dengan satu kaki.", "Putar pergelangan 10 kali tiap arah.", "Ganti kaki dan ulangi."],
         "pages": ["https://commons.wikimedia.org/wiki/File:Ankle_circles_1.svg", "https://commons.wikimedia.org/wiki/File:Ankle_circles_2.svg"],
         "frames": [wthumb("0/03/Ankle_circles_1.svg"), wthumb("8/87/Ankle_circles_2.svg")],
     },
     {
-        "id": "hip-circle", "label": "Knee circles · referensi hip circle", "cat": "Mobilitas", "group": "ever",
-        "hint": "Animasi menunjukkan lutut melingkar, bukan pinggul.",
-        "steps": ["Berdiri dengan satu kaki.", "Putar lutut mengikuti arah lingkaran.", "Ganti kaki dan ulangi."],
-        "note": "Nama kartu mengikuti aset aslinya (Knee circles). Hip circle tetap ada di jadwal.",
-        "pages": ["https://commons.wikimedia.org/wiki/File:Knee_circles_1.svg", "https://commons.wikimedia.org/wiki/File:Knee_circles_2.svg"],
-        "frames": [wthumb("3/3d/Knee_circles_1.svg"), wthumb("1/1d/Knee_circles_2.svg")],
+        "id": "hip-circle", "label": "Hip circle", "cat": "Mobilitas", "group": "original",
+        "hint": "Pinggul melingkar, lutut mengikuti arah gerakan.",
+        "steps": ["Berdiri, tangan di pinggang.", "Putar pinggul 10 kali tiap arah.", "Gerakan kecil dulu, baru diperbesar."],
+        "pages": [], "frames": custom("hip"),
     },
 ]
 
@@ -363,6 +346,8 @@ def on_white(frame: Image.Image) -> Image.Image:
 
 
 def frames_for(urls: list[str]) -> list[Image.Image]:
+    if urls and isinstance(urls[0], str) and urls[0].startswith("custom:"):
+        return custom_frames(urls[0].split(":", 1)[1])
     frames: list[Image.Image] = []
     seen: set[bytes] = set()
     for url in urls:
