@@ -86,9 +86,10 @@ def edb_page(ex_id: str) -> str:
 
 MOVES = [
     {
-        "id": "pushup", "label": "Push-up / incline", "cat": "Dada", "group": "ever",
-        "hint": "Tubuh lurus, siku ~45°, dada turun sampai hampir menyentuh lantai.",
+        "id": "pushup", "label": "Push-up · referensi incline", "cat": "Dada", "group": "ever",
+        "hint": "Animasi push-up lantai; variasi incline tidak ditampilkan di GIF.",
         "steps": ["Tangan sedikit lebih lebar dari bahu.", "Brace perut, jangan biarkan pinggang turun.", "Dorong sampai lengan penuh tanpa mengunci siku."],
+        "note": "Nama kartu mengikuti aset aslinya (Push ups). Jadwal tetap memakai Push-up, dengan opsi incline bila push-up lantai masih berat.",
         "pages": ["https://commons.wikimedia.org/wiki/File:Push_ups_1.svg", "https://commons.wikimedia.org/wiki/File:Push_ups_2.svg"],
         "frames": [wthumb("c/c1/Push_ups_1.svg"), wthumb("2/2c/Push_ups_2.svg")],
     },
