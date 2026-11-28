@@ -187,13 +187,13 @@ BODYWEIGHT  ██████████████░░  TANPA ALAT, TANPA 
 
 ## 🎬 Pustaka gerakan — 34 animasi tertanam
 
-HTML-nya sekarang punya bagian **Pustaka gerakan**. Nama latihan di jadwal juga bisa diklik untuk membuka animasi yang sama di jendela detail.
+HTML-nya sekarang punya bagian **Pustaka gerakan**. Nama latihan di jadwal juga bisa diklik untuk membuka animasi yang relevan di jendela detail. Judul kartu mengikuti **nama aset aslinya**; bila asetnya bukan gerakan yang persis sama, kartu diberi penanda **referensi** dan jendela detail menjelaskan bedanya. Nama gerakan yang harus dilakukan tetap mengikuti teks jadwal.
 
 | Yang ada | Cara pakai |
 | :-- | :-- |
 | Filter kategori | Dada · Bahu · Punggung · Kaki · Core · Mobilitas |
 | Pencarian | Ketik nama gerakan, otot, atau kata kunci teknik |
-| Detail gerakan | Klik kartu / nama latihan → animasi, 3 poin teknik, dan kredit sumber |
+| Detail gerakan | Klik kartu / nama latihan → animasi sesuai judul kartu, 3 poin teknik aset, kredit, dan catatan referensi bila ada |
 | Navigasi cepat | Tombol **Sebelumnya** / **Berikutnya** di jendela detail |
 | Reduced motion | Animasi otomatis diganti frame statis kalau sistem meminta reduced-motion |
 
@@ -214,10 +214,10 @@ Ukuran `index.html` naik menjadi ±1,5 MB — Still frame dipakai di kartu supay
 | [Everkinetic · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Animations_of_physical_exercises) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Push-up, body row, supermans, side plank, crunch, squat, bridging, calf raise, wide squat, ankle/knee circle |
 | [CDC · Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:CDC_strength_training_for_older_adults) | Public domain | Step-up, toe stand, chest stretch, wall push-up |
 | [Danielflefil · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pike_Push_Ups.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Pike push-up |
-| [VideoPlasty · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Arm circle, cat–cow, child pose |
+| [VideoPlasty · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_Doing_Warm_Up_Exercise_GIF_Animation_Loop.gif) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Warm-up loop (referensi arm circle), yoga balance loop (referensi cat–cow / child pose) |
 | [ExerciseDB V1 · AscendAPI](https://oss.exercisedb.dev/docs) | Non-komersial + atribusi | Incline/decline/diamond/scap push-up, dead bug, split squat, plank, plank tap, single-leg calf, RDL, wall drill, hip-flexor stretch |
 
-Beberapa gerakan tidak punya aset gratis yang benar-benar spesifik (mis. wall slide, bird dog, reverse snow angel, child pose). Untuk itu, jendela detail menampilkan catatan **"ilustrasi pola gerakan terdekat"** — tekstual di jadwal tetap menjadi sumber kebenaran teknik. Turunan CC BY-SA tetap mengikuti CC BY-SA; aset CDC berstatus domain publik.
+Beberapa gerakan tidak punya aset gratis yang benar-benar spesifik (mis. wall slide, bird dog, reverse snow angel, child pose, hip circle). Untuk itu, judul kartu mengikuti aset yang dipakai — misalnya **Superman · referensi bird dog** atau **Knee circles · referensi hip circle** — dan catatan di jendela detail menyatakan bahwa gerakan target tetap mengikuti jadwal. Audit label vs metadata sumber dilakukan pada 28 Nov 2026: 14 entri pas satu-ke-satu, 8 entri mendekati dengan catatan, 12 entri direlabel ke nama aset aslinya. Turunan CC BY-SA tetap mengikuti CC BY-SA; aset CDC berstatus domain publik.
 
 </details>
 
